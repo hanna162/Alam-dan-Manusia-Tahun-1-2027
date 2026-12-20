@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kembara Cilik NADI: Alam dan Manusia Tahun 1 (KP2027)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Fredoka (ceria & mesra kanak-kanak) & Nunito (mudah dibaca) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti untuk animasi ganjaran -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- FontAwesome untuk ikon ceria -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            mint: '#E3F8EE',
+                            sky: '#E0F2FE',
+                            cream: '#FFFDF5',
+                            gold: '#FEF3C7',
+                            rose: '#FFE4E6',
+                            lavender: '#F3E8FF',
+                            peach: '#FFEDD5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFDF5;
+            background-image: 
+                radial-gradient(#D1FAE5 1.5px, transparent 1.5px), 
+                radial-gradient(#BAE6FD 1.5px, transparent 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: #1E293B;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .card-bounce {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .card-bounce:active {
+            transform: scale(0.96);
+        }
+        @media (hover: hover) {
+            .card-bounce:hover {
+                transform: translateY(-4px);
+            }
+        }
+
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.12);
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.12);
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .pulse-soft {
+            animation: softPulse 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-body min-h-screen flex flex-col">
+
+    <!-- HEADER / BAR ATAS -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-pastel-sky shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <!-- Logo & Tajuk -->
+            <button onclick="showDashboard()" class="flex items-center gap-3 text-left group">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-sky-400 flex items-center justify-center text-white text-2xl shadow-md group-hover:rotate-6 transition-transform">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-lg sm:text-2xl text-slate-800 leading-tight">
+                        Kembara Cilik <span class="text-emerald-600">NADI</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm font-bold text-sky-600">Alam dan Manusia • Tahun 1 (KP2027)</p>
+                </div>
+            </button>
+
+            <!-- Status Bintang, Nama & Audio -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="hidden sm:flex items-center gap-2 bg-pastel-mint px-3 py-1.5 rounded-full border-2 border-emerald-200">
+                    <i class="fa-solid fa-child-reaching text-emerald-600"></i>
+                    <span id="headerPlayerName" class="font-display font-semibold text-emerald-800 text-sm">Rakan Cilik</span>
+                </div>
+                
+                <div class="flex items-center gap-1.5 bg-pastel-gold px-3 py-1.5 rounded-full border-2 border-amber-300 shadow-inner">
+                    <i class="fa-solid fa-star text-amber-500 text-lg"></i>
+                    <span id="totalStarsDisplay" class="font-display font-bold text-amber-800 text-base sm:text-lg">0</span>
+                    <span class="text-xs font-bold text-amber-700">/ 90</span>
+                </div>
+
+                <button id="toggleSoundBtn" onclick="toggleAutoRead()" title="Bacaan Audio Automatik" class="w-10 h-10 rounded-full bg-pastel-sky border-2 border-sky-300 text-sky-600 flex items-center justify-center hover:bg-sky-100 transition-colors">
+                    <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KANDUNGAN UTAMA -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ============================================== -->
+        <!-- 1. SKRIN UTAMA (DASHBOARD TEMA)                -->
+        <!-- ============================================== -->
+        <section id="dashboardView" class="space-y-6">
+            <!-- Kad Ucapan & Nama Panggilan Murid -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-4 border-pastel-mint flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-center md:text-left">
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">
+                        Hai, <span id="greetingName" class="text-emerald-600">Rakan Cilik</span>! 👋
+                    </h2>
+                    <p class="text-slate-600 font-semibold mt-1 text-sm sm:text-base">
+                        Pilih mana-mana tema di bawah untuk mula mengembara, mendengar audio, dan mengumpul 90 bintang!
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 w-full md:w-auto">
+                    <input type="text" id="playerNameInput" maxlength="16" placeholder="Taip nama panggilan..." 
+                        class="flex-1 md:w-48 px-4 py-2.5 rounded-2xl border-2 border-emerald-200 bg-pastel-cream focus:outline-none focus:border-emerald-400 font-bold text-slate-700 text-sm">
+                    <button onclick="savePlayerName()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display font-semibold px-4 py-2.5 rounded-2xl text-sm whitespace-nowrap">
+                        Simpan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bar Lencana Koleksi -->
+            <div class="bg-white/80 rounded-3xl p-4 sm:p-5 border-2 border-pastel-gold shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-display font-bold text-lg text-amber-800 flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-amber-500"></i> Koleksi Lencana Saya
+                    </h3>
+                    <span id="badgeCountText" class="text-xs font-bold bg-amber-100 text-amber-700 px-3 py-1 rounded-full">0 / 6 Lencana</span>
+                </div>
+                <div id="badgesContainer" class="grid grid-cols-3 sm:grid-cols-6 gap-3">
+                    <!-- Lencana dijana oleh JS -->
+                </div>
+            </div>
+
+            <!-- Grid 6 Kad Tema -->
+            <div id="themesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Kad tema dijana oleh JS -->
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 2. SKRIN KUIZ INTERAKTIF                       -->
+        <!-- ============================================== -->
+        <section id="quizView" class="hidden max-w-4xl mx-auto space-y-5">
+            <!-- Navigasi Atas Kuiz -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button onclick="showDashboard()" class="btn-3d bg-white border-2 border-slate-200 text-slate-700 font-display font-semibold px-4 py-2 rounded-2xl flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-arrow-left"></i> Menu Utama
+                </button>
+                <div id="quizThemeBadge" class="font-display font-bold px-4 py-2 rounded-2xl text-xs sm:text-sm border-2 bg-pastel-mint border-emerald-300 text-emerald-800">
+                    Tema 1
+                </div>
+                <div class="flex items-center gap-1.5 bg-pastel-gold px-3.5 py-1.5 rounded-2xl border-2 border-amber-300 font-display font-bold text-amber-800">
+                    <i class="fa-solid fa-star text-amber-500"></i>
+                    <span id="quizScoreLive">0</span>
+                </div>
+            </div>
+
+            <!-- Bar Kemajuan Soalan -->
+            <div class="bg-white rounded-full p-1.5 border-2 border-sky-200 shadow-sm">
+                <div class="flex items-center justify-between px-3 mb-1 text-xs font-extrabold text-sky-700">
+                    <span id="questionCounter">Soalan 1 / 15</span>
+                    <span id="questionTypeLabel" class="bg-sky-100 px-2.5 py-0.5 rounded-full">Aneka Pilihan</span>
+                </div>
+                <div class="w-full h-3.5 bg-sky-100 rounded-full overflow-hidden">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-400 to-sky-400 rounded-full transition-all duration-500" style="width: 6.6%"></div>
+                </div>
+            </div>
+
+            <!-- Kad Soalan Utama -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-lg border-4 border-pastel-sky space-y-5">
+                
+                <!-- Bahagian Ilustrasi Kartun 3D AI -->
+                <div class="relative w-full aspect-[4/3] max-h-80 mx-auto rounded-2xl overflow-hidden border-4 border-pastel-cream bg-slate-100 shadow-inner flex items-center justify-center">
+                    <!-- Keadaan Loading Ceria -->
+                    <div id="imgLoadingState" class="absolute inset-0 shimmer flex flex-col items-center justify-center p-4 text-center z-10">
+                        <div class="w-16 h-16 rounded-full bg-white/90 shadow flex items-center justify-center text-sky-500 text-3xl animate-bounce mb-3">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <p class="font-display font-bold text-slate-600 text-sm sm:text-base">Sedang melukis kartun 3D ceria...</p>
+                        <p class="text-xs font-bold text-slate-400 mt-1">Tunggu sebentar ya!</p>
+                    </div>
+
+                    <!-- Gambar AI -->
+                    <img id="questionImage" alt="Ilustrasi Soalan" class="w-full h-full object-cover opacity-0 transition-opacity duration-500">
+
+                    <!-- Keadaan Jika Gagal Muat -->
+                    <div id="imgFallbackState" class="hidden absolute inset-0 bg-pastel-sky/70 flex flex-col items-center justify-center p-4 text-center">
+                        <div id="fallbackEmoji" class="text-6xl mb-2">🌟</div>
+                        <p class="font-display font-bold text-sky-800 text-sm">Gambar belum dapat dimuatkan</p>
+                        <button onclick="retryGenerateImage()" class="mt-2 btn-3d bg-sky-500 text-white font-display text-xs px-4 py-1.5 rounded-full">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Jana / Muat Semula Gambar
+                        </button>
+                    </div>
+
+                    <!-- Butang Jana Semula Gambar -->
+                    <button id="refreshImgBtn" onclick="retryGenerateImage()" title="Jana semula gambar" class="hidden absolute bottom-3 right-3 bg-white/90 hover:bg-white text-slate-700 px-3 py-1.5 rounded-full shadow-md flex items-center gap-1.5 text-xs font-display font-bold border border-slate-200 transition-transform active:scale-95">
+                        <i class="fa-solid fa-rotate-right text-sky-600"></i>
+                        <span>Jana Semula</span>
+                    </button>
+                </div>
+
+                <!-- Teks Soalan & Butang Audio -->
+                <div class="flex items-start gap-3 sm:gap-4 bg-pastel-cream p-4 rounded-2xl border-2 border-amber-200">
+                    <button onclick="speakCurrentQuestion()" title="Dengar Soalan & Pilihan" class="pulse-soft shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-400 hover:bg-amber-500 text-white shadow-md flex items-center justify-center text-xl sm:text-2xl">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <p id="questionText" class="font-display font-semibold text-lg sm:text-2xl text-slate-800 leading-snug self-center">
+                        Memuatkan soalan...
+                    </p>
+                </div>
+
+                <!-- Kawasan Pilihan Jawapan -->
+                <div id="answerArea" class="pt-1">
+                    <!-- Butang jawapan dijana oleh JS -->
+                </div>
+
+                <!-- Kotak Maklum Balas Segera -->
+                <div id="feedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border-4 transition-all">
+                    <div class="flex items-start gap-3">
+                        <div id="feedbackIcon" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0"></div>
+                        <div class="flex-1">
+                            <h4 id="feedbackTitle" class="font-display font-bold text-xl"></h4>
+                            <p id="feedbackExplanation" class="font-bold text-base sm:text-lg mt-1 leading-relaxed"></p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex justify-end">
+                        <button id="nextQuestionBtn" onclick="nextQuestion()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-6 py-3 rounded-2xl text-base sm:text-lg flex items-center gap-2">
+                            Soalan Seterusnya <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 3. SKRIN KEPUTUSAN AKHIR                       -->
+        <!-- ============================================== -->
+        <section id="resultView" class="hidden max-w-2xl mx-auto">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border-4 border-pastel-gold text-center space-y-6">
+                <!-- Lencana Ganjaran Emas/Perak/Gangsa -->
+                <div id="resultMedalContainer" class="w-28 h-28 mx-auto rounded-full bg-pastel-gold border-4 border-amber-300 flex flex-col items-center justify-center shadow-lg">
+                    <i id="resultMedalIcon" class="fa-solid fa-medal text-5xl text-amber-500"></i>
+                </div>
+
+                <div>
+                    <span id="resultMedalLabel" class="inline-block px-4 py-1 rounded-full font-display font-bold text-sm mb-2 bg-amber-100 text-amber-800">
+                        Lencana Emas
+                    </span>
+                    <h2 id="resultHeadline" class="font-display font-bold text-3xl sm:text-4xl text-slate-800">Hebat Sekali!</h2>
+                    <p id="resultSubtext" class="text-slate-600 font-bold text-base sm:text-lg mt-2"></p>
+                </div>
+                
+                <div class="bg-pastel-cream rounded-3xl p-6 border-2 border-amber-200 inline-block w-full max-w-sm">
+                    <p class="text-sm font-extrabold text-amber-700 uppercase tracking-wider mb-1">Markah Kamu</p>
+                    <p id="resultScoreText" class="font-display font-bold text-5xl text-amber-500">0 / 15</p>
+                    <div id="resultStarsRow" class="flex justify-center gap-2 mt-4">
+                        <!-- Bintang dijana JS -->
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+                    <button onclick="restartCurrentTheme()" class="btn-3d bg-sky-500 hover:bg-sky-600 text-white font-display font-bold px-6 py-3.5 rounded-2xl text-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i> Main Semula
+                    </button>
+                    <button onclick="showDashboard()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-6 py-3.5 rounded-2xl text-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-house"></i> Menu Utama
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-4 px-4 text-xs sm:text-sm font-bold text-slate-400">
+        Kembara Cilik NADI • Alam dan Manusia Tahun 1 (KP2027)
+    </footer>
+
+    <script>
+        // ============================================================
+        // 1. PANGKALAN DATA LENGKAP 6 TEMA × 15 SOALAN = 90 SOALAN
+        // ============================================================
+        const THEMES = [
+            // Tema 1: Saya Unik dan Istimewa (15 Soalan)
+            {
+                id: 1,
+                title: "Tema 1: Saya Unik dan Istimewa",
+                subtitle: "Diri Saya dan Keluarga",
+                badgeName: "Bintang Diri",
+                icon: "fa-face-smile-beam",
+                cardBg: "bg-pastel-mint",
+                borderColor: "border-emerald-300",
+                accentColor: "bg-emerald-500",
+                textColor: "text-emerald-800",
+                questions: [
+                    {
+                        type: "mcq",
+                        prompt: "Kita menggunakan organ deria ini untuk mendengar suara ibu dan bunyi muzik yang merdu. Apakah organ deria tersebut?",
+                        imagePrompt: "Cute 3D cartoon illustration of a cheerful Malaysian primary school child smiling and cupping their ear while listening to floating musical notes, bright pastel background, Pixar style",
+                        fallbackEmoji: "👂",
+                        options: ["Mata", "Telinga", "Hidung", "Lidah"],
+                        correct: 1,
+                        explanation: "Betul! Telinga ialah organ deria pendengaran yang membantu kita mendengar pelbagai bunyi di sekeliling."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah fungsi lidah pada tubuh badan kita?",
+                        imagePrompt: "Cute 3D cartoon illustration of a happy little kid licking a colorful fruity ice cream cone with tiny sparkle stars, soft pastel cream background, children book art",
+                        fallbackEmoji: "👅",
+                        options: ["Menghidu bau bunga", "Melihat warna pelangi", "Merasa makanan manis atau masam", "Memegang pensel"],
+                        correct: 2,
+                        explanation: "Hebat! Lidah ialah organ deria rasa yang membolehkan kita merasa manis, masin, masam dan pahit."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apabila menyentuh permukaan batu bata atau kulit durian, deria sentuhan kita akan berasa bagaimana?",
+                        imagePrompt: "Cute 3D cartoon illustration of a curious smiling child gently touching a cute cartoon durian shell on a pastel table, showing texture awareness, Pixar style",
+                        fallbackEmoji: "✋",
+                        options: ["Kasar", "Licin", "Sejuk", "Manis"],
+                        correct: 0,
+                        explanation: "Pandai! Kulit kita ialah organ deria sentuhan yang dapat membezakan permukaan kasar dan licin."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Organ deria manakah yang kita gunakan untuk melihat warna pelangi yang cantik di langit?",
+                        imagePrompt: "Cute 3D cartoon illustration of a joyful young Malaysian child pointing up at a bright pastel rainbow in a sunny sky, sparkling eyes, Pixar style",
+                        fallbackEmoji: "👀",
+                        options: ["Telinga", "Mata", "Hidung", "Kaki"],
+                        correct: 1,
+                        explanation: "Tepat sekali! Mata ialah organ deria penglihatan untuk melihat bentuk, warna dan saiz objek."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Adik menggunakan deria bau untuk menghidu bau kek yang sedap di dapur. Bahagian tubuh manakah yang digunakan?",
+                        imagePrompt: "Cute 3D cartoon illustration of a cute young kid happily smelling a freshly baked strawberry cake with swirling sweet aroma lines, warm pastel kitchen",
+                        fallbackEmoji: "👃",
+                        options: ["Hidung", "Tangan", "Kaki", "Telinga"],
+                        correct: 0,
+                        explanation: "Pandai! Hidung ialah organ deria bau yang membantu kita menghidu bau wangi atau busuk."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Bahagian tubuh manakah yang kita gunakan untuk menendang bola di padang?",
+                        imagePrompt: "Cute 3D cartoon illustration of a cheerful young Malaysian child kicking a colorful soccer ball softly on bright green pastel grass, Pixar style",
+                        fallbackEmoji: "🦵",
+                        options: ["Tangan", "Kaki", "Telinga", "Mulut"],
+                        correct: 1,
+                        explanation: "Betul! Kaki membantu kita berjalan, berlari, melompat dan menendang bola."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apabila kita semakin membesar dari bayi menjadi murid Tahun 1, apakah perubahan yang berlaku pada diri kita?",
+                        imagePrompt: "Cute 3D cartoon illustration showing a sweet growing timeline of a happy baby crawling next to a smiling 7 year old school child wearing a neat uniform, bright pastel mint background",
+                        fallbackEmoji: "📏",
+                        options: ["Badan menjadi semakin tinggi dan besar", "Kita menjadi semakin kecil", "Rambut bertukar menjadi biru", "Kaki tidak boleh berjalan"],
+                        correct: 0,
+                        explanation: "Tepat sekali! Apabila membesar, ketinggian, berat badan dan saiz kita akan bertambah."
+                    },
+                    {
+                        type: "tf",
+                        prompt: "Saiz tapak tangan, tapak kaki dan ketinggian setiap rakan di dalam kelas kita adalah berbeza dan kita mesti saling menghormati.",
+                        imagePrompt: "Cute 3D cartoon illustration of two diverse smiling Malaysian Year 1 friends playfully comparing their handprints on colorful pastel paper, warm friendly atmosphere",
+                        fallbackEmoji: "🙌",
+                        options: ["Benar", "Salah"],
+                        correct: 0,
+                        explanation: "Benar! Setiap individu unik dan istimewa. Kita harus menghormati perbezaan rakan."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Siapakah antara berikut yang merupakan ahli keluarga terdekat di rumah kita?",
+                        imagePrompt: "Cute 3D cartoon illustration of a warm happy Malaysian family standing together smiling: father, mother, older sister, younger brother, soft pastel cream background",
+                        fallbackEmoji: "👨‍👩‍👧‍👦",
+                        options: ["Ibu, bapa, abang, kakak dan adik", "Pemandu bas sekolah", "Jiran di hujung jalan", "Penjual di kedai runcit"],
+                        correct: 0,
+                        explanation: "Betul! Ahli keluarga terdekat terdiri daripada ibu, bapa, adik-beradik, datuk dan nenek."
+                    },
+                    {
+                        type: "tf",
+                        prompt: "Warna kulit, warna mata, jenis rambut atau lesung pipit boleh diwarisi daripada ibu, bapa atau datuk nenek kita.",
+                        imagePrompt: "Cute 3D cartoon illustration of a warm loving Malaysian family portrait with father, mother and smiling young child showing similar dimples and curly hair, soft pastel background",
+                        fallbackEmoji: "🧬",
+                        options: ["Benar", "Salah"],
+                        correct: 0,
+                        explanation: "Benar! Kita mewarisi ciri-ciri istimewa daripada ahli keluarga terdekat kita."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Manakah antara berikut merupakan cara terbaik untuk menunjukkan kasih sayang kepada keluarga?",
+                        imagePrompt: "Cute 3D cartoon illustration of a sweet young child gently hugging their smiling mother and father at home in a cozy bright pastel living room",
+                        fallbackEmoji: "❤️",
+                        options: ["Menjerit apabila ditegur", "Membantu ibu bapa dan bercakap sopan", "Membiarkan mainan bersepah", "Tidak mahu bersalam dengan ibu bapa"],
+                        correct: 1,
+                        explanation: "Bagus sekali! Membantu ibu bapa dan bercakap dengan sopan membuatkan keluarga rasa disayangi dan gembira."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah ucapan yang sopan apabila ibu menyediakan makanan kegemaran kita?",
+                        imagePrompt: "Cute 3D cartoon illustration of a polite smiling child receiving a yummy meal plate from mother in a bright pastel dining room, floating little hearts",
+                        fallbackEmoji: "🙏",
+                        options: ["Saya tidak suka ini!", "Terima kasih, ibu!", "Biar saya tidur", "Mana ais krim?"],
+                        correct: 1,
+                        explanation: "Syabas! Mengucapkan terima kasih menunjukkan kita menghargai jasa ibu bapa."
+                    },
+                    {
+                        type: "classify",
+                        prompt: "Klasifikasikan rasa berikut: Adakah jus limau nipis berasa MANIS atau MASAM?",
+                        imagePrompt: "Cute 3D cartoon illustration of a bright green lime cut in half next to a fresh glass of lime juice with a cute funny surprised face, pastel yellow background",
+                        fallbackEmoji: "🍋",
+                        options: ["Manis", "Masam"],
+                        correct: 1,
+                        explanation: "Tepat! Jus limau nipis berasa masam apabila dirasa menggunakan lidah."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Ali membuat penanda buku comel dan memberikannya kepada nenek. Apakah nilai murni yang ditunjukkan oleh Ali?",
+                        imagePrompt: "Cute 3D cartoon illustration of a smiling young boy handing a colorful handmade ribbon bookmark to his happy grandmother wearing glasses, cozy pastel room",
+                        fallbackEmoji: "🔖",
+                        options: ["Kasih sayang dan menghargai keluarga", "Sombong", "Malas", "Pemarah"],
+                        correct: 0,
+                        explanation: "Bagus sekali! Memberi karya penghargaan kecil seperti penanda buku dapat menggembirakan hati keluarga."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Siapakah yang dipanggil 'Datuk' dan 'Nenek' dalam keluarga kita?",
+                        imagePrompt: "Cute 3D cartoon illustration of a kind smiling Malaysian grandfather and grandmother holding hands warmly with a joyful young grandchild in a pastel garden",
+                        fallbackEmoji: "👵",
+                        options: ["Ibu dan bapa kepada ibu atau bapa kita", "Kawan baik di kelas", "Jiran sebelah rumah", "Guru muzik"],
+                        correct: 0,
+                        explanation: "Pandai! Datuk dan nenek ialah ahli keluarga yang dihormati dan disayangi."
+                    }
+                ]
+            },
+            // Tema 2: Saya Sihat, Saya Gembira (15 Soalan)
+            {
+                id: 2,
+                title: "Tema 2: Saya Sihat, Saya Gembira",
+                subtitle: "Segar dan Ceria",
+                badgeName: "Wira Sihat",
+                icon: "fa-heart-pulse",
+                cardBg: "bg-pastel-sky",
+                borderColor: "border-sky-300",
+                accentColor: "bg-sky-500",
+                textColor: "text-sky-800",
+                questions: [
+                    {
+                        type: "mcq",
+                        prompt: "Bilakah waktu yang paling baik untuk kita menggosok gigi setiap hari?",
+                        imagePrompt: "Cute 3D cartoon illustration of a cheerful young child brushing teeth with bubbly white foam in a bright mint pastel bathroom, smiling toothbrush sparkle",
+                        fallbackEmoji: "🪥",
+                        options: ["Sekali sebulan sahaja", "Pagi selepas bangun dan malam sebelum tidur", "Waktu malam sahaja bila sakit gigi", "Tidak perlu gosok gigi"],
+                        correct: 1,
+                        explanation: "Syabas! Menggosok gigi sekurang-kurangnya dua kali sehari mengelakkan gigi rosak dan mulut berbau."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Mengapakah kita perlu memotong kuku jari tangan dan kaki secara berkala?",
+                        imagePrompt: "Cute 3D cartoon illustration of clean neat little hands with shiny sparkles next to a cute child-friendly nail clipper on a pastel mint background",
+                        fallbackEmoji: "✂️",
+                        options: ["Supaya kuku panjang", "Untuk mengelakkan kotoran dan jangkitan kuman", "Supaya senang menggaru", "Untuk melukis di kuku"],
+                        correct: 1,
+                        explanation: "Betul! Kuku yang pendek dan bersih mengelakkan kuman masuk ke dalam badan apabila kita makan."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah kepentingan mandi setiap hari menggunakan sabun dan air bersih?",
+                        imagePrompt: "Cute 3D cartoon illustration of a happy smiling rubber ducky with shiny soap bubbles in a bright pastel blue bathroom, clean hygiene theme",
+                        fallbackEmoji: "🛁",
+                        options: ["Badan menjadi segar dan mengelakkan penyakit kulit", "Supaya baju menjadi kotor", "Untuk membazir sabun", "Supaya badan sejuk sepanjang hari"],
+                        correct: 0,
+                        explanation: "Pandai! Mandi dengan sabun menyingkirkan peluh, habuk dan kuman pada badan."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah langkah PERTAMA apabila kita mencuci tangan dengan betul?",
+                        imagePrompt: "Cute 3D cartoon illustration of a kid happily wetting hands under a gentle clear water faucet with smiling water droplets and a pastel pink soap bottle nearby",
+                        fallbackEmoji: "🧼",
+                        options: ["Keringkan dengan tuala", "Basahkan tangan dengan air bersih dan sapu sabun", "Terus makan nasi", "Berlari ke padang"],
+                        correct: 1,
+                        explanation: "Betul! Basahkan tangan dan sapu sabun dahulu sebelum menggosok tapak, belakang tangan dan celah jari."
+                    },
+                    {
+                        type: "tf",
+                        prompt: "Selepas menggosok tapak tangan, celah jari dan kuku dengan sabun, kita perlu membilas tangan dengan air bersih lalu mengeringkannya.",
+                        imagePrompt: "Cute 3D cartoon illustration of a smiling child drying clean sparkling hands with a soft fluffy pastel yellow towel",
+                        fallbackEmoji: "🧻",
+                        options: ["Benar", "Salah"],
+                        correct: 0,
+                        explanation: "Benar! Membilas dan mengeringkan tangan memastikan tangan bebas kuman dan selesa."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Manakah antara berikut merupakan 3 waktu hidangan makan utama setiap hari?",
+                        imagePrompt: "Cute 3D cartoon illustration of a happy child smiling with three neat balanced healthy meal plates showing breakfast toast, rice lunch and dinner veggies, bright pastel table",
+                        fallbackEmoji: "🍽️",
+                        options: ["Sarapan, makan tengah hari dan makan malam", "Gula-gula, ais krim dan coklat", "Minum petang sahaja", "Makan tengah malam sahaja"],
+                        correct: 0,
+                        explanation: "Tepat sekali! Sarapan, makan tengah hari dan makan malam memberi tenaga untuk belajar dan bermain."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Mengapakah kita perlu mengambil hidangan makan utama setiap hari?",
+                        imagePrompt: "Cute 3D cartoon illustration of an energetic happy young Malaysian school child raising hand enthusiastically in class, healthy glow and energy stars",
+                        fallbackEmoji: "⚡",
+                        options: ["Supaya mudah letih dan mengantuk", "Untuk kekal aktif, fokus, ceria dan sihat", "Supaya sakit perut", "Untuk tidak boleh berlari"],
+                        correct: 1,
+                        explanation: "Syabas! Makanan seimbang membekalkan tenaga supaya kita tidak letih atau lesu."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Manakah antara berikut ialah contoh menu makanan seimbang yang baik untuk kesihatan kita?",
+                        imagePrompt: "Cute 3D cartoon illustration of a colorful healthy meal plate with white rice, grilled fish, green broccoli and fresh watermelon slice on a pastel table",
+                        fallbackEmoji: "🥗",
+                        options: ["Nasi, ikan, sayur-sayuran dan buah-buahan", "Gula-gula kapas sahaja", "Air berkarbonat sepanjang hari", "Biskut masin sahaja"],
+                        correct: 0,
+                        explanation: "Pandai! Makanan seimbang mengandungi nasi, lauk, sayur-sayuran dan buah-buahan."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Bagaimanakah postur badan yang betul ketika kita berdiri menyanyikan lagu Negaraku?",
+                        imagePrompt: "Cute 3D cartoon illustration of proud cheerful Malaysian Year 1 school children standing straight and neat during morning assembly singing, pastel sunny schoolyard",
+                        fallbackEmoji: "🧍",
+                        options: ["Membongkok ke hadapan", "Berdiri tegak dan pandang ke hadapan", "Duduk di atas lantai", "Melompat-lompat"],
+                        correct: 1,
+                        explanation: "Hebat! Berdiri tegak bukan sahaja tanda hormat kepada negara, malah baik untuk tulang belakang kita."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Bagaimanakah postur duduk yang betul semasa kita menulis di atas meja sekolah?",
+                        imagePrompt: "Cute 3D cartoon illustration of a neat smiling child sitting upright with straight back on a wooden school chair while writing happily in a notebook",
+                        fallbackEmoji: "🪑",
+                        options: ["Duduk tegak dan belakang bersandar kemas", "Membaringkan kepala di atas meja", "Menyilang kaki di atas kerusi", "Membongkok terlalu rendah"],
+                        correct: 0,
+                        explanation: "Tepat sekali! Postur duduk yang betul mengelakkan sakit belakang dan menjaga kesihatan mata."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Bagaimanakah cara yang betul dan selamat apabila hendak mengangkat kotak mainan yang berat dari lantai?",
+                        imagePrompt: "Cute 3D cartoon illustration of a smart young child bending knees properly to lift a light colorful toy box safely with a straight back, soft pastel room",
+                        fallbackEmoji: "📦",
+                        options: ["Membongkokkan pinggang secara mengejut", "Membengkokkan lutut dan pastikan belakang tegak", "Menarik dengan satu jari", "Menendang kotak tersebut"],
+                        correct: 1,
+                        explanation: "Pandai! Membengkokkan lutut melindungi tulang belakang dan mengelakkan kecederaan."
+                    },
+                    {
+                        type: "tf",
+                        prompt: "Tidur awal dan mendapat rehat yang cukup membantu badan kita kembali cergas, bertenaga dan beremosi positif.",
+                        imagePrompt: "Cute 3D cartoon illustration of a peaceful smiling child sleeping soundly under a soft pastel blue blanket with a glowing moon and stars outside the window",
+                        fallbackEmoji: "😴",
+                        options: ["Benar", "Salah"],
+                        correct: 0,
+                        explanation: "Benar! Tidur dan rehat yang cukup membuatkan otak kita segar untuk belajar di sekolah."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Manakah antara berikut merupakan contoh aktiviti senaman yang menyihatkan badan?",
+                        imagePrompt: "Cute 3D cartoon illustration of happy diverse young kids jogging and stretching joyfully in a sunny green pastel park",
+                        fallbackEmoji: "🏃",
+                        options: ["Berlari anak, berbasikal dan regangan badan", "Duduk menonton televisyen sepanjang hari", "Tidur selepas makan terus", "Bermain telefon di dalam bilik gelap"],
+                        correct: 0,
+                        explanation: "Bagus sekali! Bersenam secara teratur menjadikan jantung kuat dan badan cergas."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Manakah antara berikut ialah alat perkusi tradisional yang dimainkan dengan cara dipukul menggunakan tangan?",
+                        imagePrompt: "Cute 3D cartoon illustration of a traditional Malaysian round wooden kompang drum decorated with neat red trim on a bright pastel music room table",
+                        fallbackEmoji: "🥁",
+                        options: ["Kompang", "Suling", "Gitar", "Piano"],
+                        correct: 0,
+                        explanation: "Hebat! Kompang ialah alat perkusi tradisional Malaysia yang dimainkan dengan tepukan tangan."
+                    },
+                    {
+                        type: "classify",
+                        prompt: "Klasifikasikan item berikut: Adakah 'Kastanet, Kayu Tik Tok, Marakas dan Tamborin' tergolong dalam ALAT PERKUSI atau MAKANAN SIHAT?",
+                        imagePrompt: "Cute 3D cartoon illustration of colorful wooden maracas, castanets and a shiny tambourine floating with musical sparkles, bright pastel sky background",
+                        fallbackEmoji: "🎶",
+                        options: ["Alat Perkusi", "Makanan Sihat"],
+                        correct: 0,
+                        explanation: "Tepat sekali! Kastanet, kayu tik tok, marakas, tamborin dan kompang ialah alat perkusi yang menyeronokkan."
+                    }
+                ]
+            },
+            // Tema 3: Kekal Selamat (15 Soalan)
+            {
+                id: 3,
+                title: "Tema 3: Kekal Selamat",
+                subtitle: "Jaga Diri, Jaga Kita",
+                badgeName: "Perisai Selamat",
+                icon: "fa-shield-halved",
+                cardBg: "bg-pastel-rose",
+                borderColor: "border-rose-300",
+                accentColor: "bg-rose-500",
+                textColor: "text-rose-800",
+                questions: [
+                    {
+                        type: "tf",
+                        prompt: "Situasi ini SELAMAT: Menonton televisyen bersama keluarga di ruang tamu pada jarak yang sesuai.",
+                        imagePrompt: "Cute 3D cartoon illustration of a happy Malaysian family sitting together on a cozy pastel sofa watching television happily from a safe distance",
+                        fallbackEmoji: "📺",
+                        options: ["Selamat (Benar)", "Tidak Selamat (Salah)"],
+                        correct: 0,
+                        explanation: "Betul! Menonton TV bersama keluarga di rumah dalam jarak yang sesuai adalah aktiviti yang selamat."
+                    },
+                    {
+                        type: "tf",
+                        prompt: "Bermain dengan mancis, pisau atau soket elektrik di rumah adalah selamat jika tiada sesiapa yang nampak.",
+                        imagePrompt: "Cute 3D cartoon illustration showing a safe bright living room with a friendly warning sticker near a wall power socket, cartoon safety poster style",
+                        fallbackEmoji: "⚡",
+                        options: ["Benar", "Salah"],
+                        correct: 1,
+                        explanation: "Salah! Benda tajam, api dan elektrik sangat berbahaya dan tidak boleh dibuat mainan."
+                    },
+                    {
+                        type: "classify",
+                        prompt: "Klasifikasikan situasi di sekolah: Adakah 'Berlari-lari di tangga sekolah' SELAMAT atau TIDAK SELAMAT?",
+                        imagePrompt: "Cute 3D cartoon illustration of clean bright school stairs with a friendly yellow caution sign showing walk slowly icon, pastel hallway",
+                        fallbackEmoji: "🪜",
+                        options: ["Selamat", "Tidak Selamat"],
+                        correct: 1,
+                        explanation: "Tepat sekali! Berlari di tangga boleh menyebabkan kita terjatuh dan tercedera."
+                    },
+                    {
+                        type: "tf",
+                        prompt: "Bermain di padang sekolah dengan pengawasan guru adalah situasi yang selamat.",
+                        imagePrompt: "Cute 3D cartoon illustration of cheerful young school kids playing safely on a sunny green school field while a friendly smiling teacher watches nearby",
+                        fallbackEmoji: "⚽",
+                        options: ["Benar", "Salah"],
+                        correct: 0,
+                        explanation: "Benar! Pengawasan guru membantu memastikan keselamatan murid semasa bermain di sekolah."
+                    },
+                    {
+                        type: "tf",
+                        prompt: "Situasi ini SELAMAT: Melintas jalan raya menggunakan lintasan pejalan kaki (zebra crossing) sambil dipimpin oleh orang dewasa.",
+                        imagePrompt: "Cute 3D cartoon illustration of a young child holding mother hand safely crossing a zebra pedestrian crossing with green traffic light, bright cheerful pastel city street",
+                        fallbackEmoji: "🚸",
+                        options: ["Selamat (Benar)", "Tidak Selamat (Salah)"],
+                        correct: 0,
+                        explanation: "Betul! Menggunakan lintasan pejalan kaki bersama orang dewasa memastikan kita selamat di jalan raya."
+                    },
+                    {
+                        type: "classify",
+                        prompt: "Klasifikasikan situasi: Adakah 'Berjalan seorang diri di tempat gelap atau berbasikal di jalan raya sibuk' SELAMAT atau TIDAK SELAMAT?",
+                        imagePrompt: "Cute 3D cartoon illustration of a child safely staying near a brightly lit home porch instead of going out to a busy street, gentle safety awareness art",
+                        fallbackEmoji: "🛣️",
+                        options: ["Selamat", "Tidak Selamat"],
+                        correct: 1,
+                        explanation: "Betul! Berjalan di tempat gelap atau di jalan sibuk sangat berisiko dan berbahaya."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Manakah antara berikut ialah maklumat peribadi yang TIDAK boleh dikongsi kepada orang yang tidak dikenali?",
+                        imagePrompt: "Cute 3D cartoon illustration of a clever young kid holding a golden padlock icon near a closed colorful diary, protecting privacy, soft pastel lavender background",
+                        fallbackEmoji: "🔒",
+                        options: ["Warna kegemaran", "Nombor telefon, alamat rumah dan kata laluan", "Nama buah yang sedap", "Jenis haiwan kesayangan"],
+                        correct: 1,
+                        explanation: "Syabas! Nombor telefon, alamat rumah dan kata laluan ialah maklumat peribadi yang mesti dirahsiakan."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Sentuhan di bahagian tubuh manakah yang merupakan sentuhan TIDAK SELAMAT dan tidak boleh dibenarkan?",
+                        imagePrompt: "Cute 3D cartoon illustration of a friendly safety shield icon floating beside a smiling confident child standing tall in a bright pastel sky blue background",
+                        fallbackEmoji: "🛡️",
+                        options: ["Bersalam dengan ibu", "Organ genital, dada dan punggung", "Bertepuk tangan bersama rakan", "Menepuk bahu perlahan ketika bermain"],
+                        correct: 1,
+                        explanation: "Bijak! Bahagian sulit seperti organ genital, dada dan punggung adalah privasi kita yang wajib dijaga."
+                    },
+                    {
+                        type: "tf",
+                        prompt: "Jika seseorang memeluk bahu, pinggang atau memegang tangan kita tanpa izin sehingga kita berasa tidak selesa, kita berhak berkata 'TIDAK!'.",
+                        imagePrompt: "Cute 3D cartoon illustration of a brave confident young child raising hand in a clear STOP gesture saying no, bright safe pastel yellow background",
+                        fallbackEmoji: "✋",
+                        options: ["Benar", "Salah"],
+                        correct: 0,
+                        explanation: "Benar! Itu ialah sentuhan tidak selesa. Kita mesti berkata 'TIDAK!' dengan tegas."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah yang perlu kamu lakukan jika ada orang tidak dikenali mengajak mengikutinya atau cuba melakukan sentuhan tidak selesa?",
+                        imagePrompt: "Cute 3D cartoon illustration of a smart young school child walking straight toward a trusted smiling teacher in a bright schoolyard for help",
+                        fallbackEmoji: "🗣️",
+                        options: ["Ikut sahaja dengan senyap", "Berkata 'TIDAK!', lari dan beritahu ibu bapa atau guru", "Simpan rahsia seorang diri", "Ketawa sahaja"],
+                        correct: 1,
+                        explanation: "Sangat berani dan bijak! Sentiasa berkata 'TIDAK!', segera lari ke tempat ramai dan laporkan kepada orang dewasa yang dipercayai."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah tiga langkah penting apabila kita berdepan bahaya?",
+                        imagePrompt: "Cute 3D cartoon illustration of three bright pastel stepping stones with cute shield, running shoe, and megaphone icons on a sunny background",
+                        fallbackEmoji: "⚠️",
+                        options: ["Kenali, Elak, Laporkan", "Lihat, Ikut, Diam", "Senyum, Duduk, Tidur", "Lawan, Jerit, Lupa"],
+                        correct: 0,
+                        explanation: "Syabas! Ingat formula keselamatan: Kenali bahaya, Elak segera, dan Laporkan kepada orang dewasa yang dipercayai."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Siapakah pasukan keselamatan yang bertugas memadamkan kebakaran dan menyelamatkan mangsa?",
+                        imagePrompt: "Cute 3D cartoon illustration of a friendly heroic Malaysian firefighter in red helmet smiling beside a cute red fire truck, bright cheerful pastel daylight",
+                        fallbackEmoji: "🚒",
+                        options: ["Bomba", "Posmen", "Penjual ais krim", "Tukang kebun"],
+                        correct: 0,
+                        explanation: "Betul! Pasukan Bomba dan Penyelamat sentiasa bersedia memadam api dan membantu ketika kecemasan."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah tugas utama pasukan Polis?",
+                        imagePrompt: "Cute 3D cartoon illustration of a friendly smiling Malaysian police officer waving kindly to a happy school child near a pastel blue police car",
+                        fallbackEmoji: "👮",
+                        options: ["Membuat kek hari jadi", "Menjaga keamanan dan mencegah jenayah", "Menanam pokok padi", "Melukis poster"],
+                        correct: 1,
+                        explanation: "Hebat! Pasukan Polis menjaga keselamatan dan keamanan kita semua."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Siapakah pasukan keselamatan yang menjaga sempadan dan melindungi kedaulatan negara kita?",
+                        imagePrompt: "Cute 3D cartoon illustration of a proud friendly Malaysian soldier in neat green camouflage uniform smiling warmly in soft pastel light",
+                        fallbackEmoji: "🪖",
+                        options: ["Tentera", "Chef dapur", "Pelukis", "Pemain bola"],
+                        correct: 0,
+                        explanation: "Pandai! Pasukan Tentera berkorban masa dan tenaga demi melindungi negara Malaysia."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Kepada siapakah kamu perlu melaporkan dengan segera jika ternampak rakan dibuli di sekolah?",
+                        imagePrompt: "Cute 3D cartoon illustration of a caring young child politely talking to a warm kind Malaysian teacher in a sunny school hallway",
+                        fallbackEmoji: "👩‍🏫",
+                        options: ["Guru atau ibu bapa", "Orang yang tidak dikenali di luar pagar", "Tidak perlu beritahu sesiapa", "Kucing di tepi jalan"],
+                        correct: 0,
+                        explanation: "Bagus sekali! Melaporkan kepada guru atau ibu bapa membantu menghentikan perbuatan buli dengan selamat."
+                    }
+                ]
+            },
+            // Tema 4: Indahnya Alam (15 Soalan)
+            {
+                id: 4,
+                title: "Tema 4: Indahnya Alam",
+                subtitle: "Inspirasi Alam",
+                badgeName: "Sahabat Alam",
+                icon: "fa-leaf",
+                cardBg: "bg-pastel-gold",
+                borderColor: "border-amber-300",
+                accentColor: "bg-amber-500",
+                textColor: "text-amber-800",
+                questions: [
+                    {
+                        type: "classify",
+                        prompt: "Klasifikasikan item berikut: Adakah 'Kucing dan Pokok Bunga' termasuk dalam kumpulan BENDA HIDUP atau BENDA BUKAN HIDUP?",
+                        imagePrompt: "Cute 3D cartoon illustration of a fluffy happy orange cat sitting peacefully beside a blooming green sunflower plant under a smiling sun, lush pastel garden",
+                        fallbackEmoji: "🐱",
+                        options: ["Benda Hidup", "Benda Bukan Hidup"],
+                        correct: 0,
+                        explanation: "Tepat sekali! Kucing dan pokok bunga ialah benda hidup kerana boleh membesar, bernafas dan memerlukan makanan atau air."
+                    },
+                    {
+                        type: "classify",
+                        prompt: "Klasifikasikan item berikut: Adakah 'Meja, Kerusi Kayu, Kipas dan Batu' ialah BENDA HIDUP atau BENDA BUKAN HIDUP?",
+                        imagePrompt: "Cute 3D cartoon illustration of a neat wooden table, chair, small desk fan and smooth colorful pebble arranged cleanly in a bright pastel room",
+                        fallbackEmoji: "🪑",
+                        options: ["Benda Hidup", "Benda Bukan Hidup"],
+                        correct: 1,
+                        explanation: "Betul! Benda bukan hidup tidak bernafas, tidak membesar, tidak membiak dan tidak memerlukan makanan."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Manakah antara berikut merupakan ciri-ciri benda hidup?",
+                        imagePrompt: "Cute 3D cartoon illustration of a smiling mother hen with two cute little yellow chicks pecking grains joyfully on soft pastel green grass",
+                        fallbackEmoji: "🐥",
+                        options: ["Bernafas, membesar, membiak dan memerlukan air/makanan", "Tidak boleh bergerak selamanya", "Diperbuat daripada plastik sahaja", "Tidak memerlukan udara"],
+                        correct: 0,
+                        explanation: "Hebat! Benda hidup bernafas, makan, minum, bergerak, membesar dan membiak."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah empat keperluan asas utama bagi manusia dan haiwan untuk terus hidup?",
+                        imagePrompt: "Cute 3D cartoon illustration of a cute smiling rabbit beside a fresh carrot, bowl of clean water, cozy wooden hutch and floating gentle breeze clouds",
+                        fallbackEmoji: "🥕",
+                        options: ["Makanan, air, udara dan tempat perlindungan", "Telefon pintar, televisyen, mainan dan kasut roda", "Gula-gula, ais krim dan belon", "Batu dan pasir sahaja"],
+                        correct: 0,
+                        explanation: "Pandai! Tanpa makanan, air, udara dan tempat perlindungan, manusia dan haiwan tidak dapat hidup sihat."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah yang diperlukan oleh tumbuhan hijau untuk terus hidup subur dan membuat makanan?",
+                        imagePrompt: "Cute 3D cartoon illustration of a happy smiling potted green sprout receiving sparkling water droplets and warm golden sunshine rays, soft pastel mint background",
+                        fallbackEmoji: "🌱",
+                        options: ["Ais krim dan kek", "Air, udara dan cahaya matahari", "Batu dan pasir sahaja", "Lampu tidur"],
+                        correct: 1,
+                        explanation: "Betul! Tumbuhan memerlukan air, udara dan cahaya matahari untuk membesar dengan subur."
+                    },
+                    {
+                        type: "tf",
+                        prompt: "Makan makanan yang tercemar, minum air kotor atau menghirup udara tercemar boleh menyebabkan keracunan makanan dan penyakit.",
+                        imagePrompt: "Cute 3D cartoon illustration of a happy child drinking a clear sparkling glass of clean water beside a fresh covered fruit bowl in a sunny kitchen",
+                        fallbackEmoji: "💧",
+                        options: ["Benar", "Salah"],
+                        correct: 0,
+                        explanation: "Benar! Kebersihan makanan, air dan udara sangat penting untuk kesihatan kita."
+                    },
+                    {
+                        type: "classify",
+                        prompt: "Klasifikasikan item berikut: Adakah 'Kereta Mainan dan Telefon Pintar' ialah KEPERLUAN ASAS atau KEHENDAK?",
+                        imagePrompt: "Cute 3D cartoon illustration of a colorful little red toy car and a mini pastel toy smartphone neatly placed on a bedroom rug, soft cheerful lighting",
+                        fallbackEmoji: "🚗",
+                        options: ["Keperluan Asas", "Kehendak"],
+                        correct: 1,
+                        explanation: "Bijak! Kereta mainan dan telefon pintar ialah kehendak kerana kita masih boleh hidup sihat tanpanya."
+                    },
+                    {
+                        type: "classify",
+                        prompt: "Klasifikasikan item berikut: Adakah 'Air Minuman dan Rumah Tempat Tinggal' ialah KEPERLUAN ASAS atau KEHENDAK?",
+                        imagePrompt: "Cute 3D cartoon illustration of a cozy smiling pastel cottage house next to a clear sparkling blue water fountain under fluffy clouds",
+                        fallbackEmoji: "🏡",
+                        options: ["Keperluan Asas", "Kehendak"],
+                        correct: 0,
+                        explanation: "Betul! Air dan tempat tinggal ialah keperluan asas yang wajib ada untuk kita hidup."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Bagaimanakah bunyi dihasilkan apabila kita meniup wisel atau seruling?",
+                        imagePrompt: "Cute 3D cartoon illustration of a cheerful young child blowing a cute pastel blue whistle with floating musical puff clouds",
+                        fallbackEmoji: "🪈",
+                        options: ["Melalui tiupan", "Melalui goncangan", "Melalui petikan", "Melalui tepukan"],
+                        correct: 0,
+                        explanation: "Tepat sekali! Bunyi wisel dan seruling dihasilkan melalui tiupan angin."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Manakah antara berikut ialah cara untuk menghasilkan bunyi pada alat muzik marakas?",
+                        imagePrompt: "Cute 3D cartoon illustration of a pair of bright cheerful colorful maracas being shaken happily with tiny sparkle sound lines",
+                        fallbackEmoji: "🪇",
+                        options: ["Digoncang", "Ditiup", "Diketuk", "Dipetik"],
+                        correct: 0,
+                        explanation: "Hebat! Biji-biji di dalam marakas menghasilkan bunyi apabila digoncangkan."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Manakah antara berikut merupakan bunyi yang BERFAEDAH kepada kita?",
+                        imagePrompt: "Cute 3D cartoon illustration of a cute smiling ambulance siren gently glowing and an alarm clock ringing happily on a pastel table, soft colorful waves",
+                        fallbackEmoji: "🔔",
+                        options: ["Bunyi hon kereta yang terlalu bising", "Bunyi siren kecemasan atau loceng sekolah", "Bunyi jeritan di sebelah telinga", "Bunyi muzik terlalu kuat hingga sakit telinga"],
+                        correct: 1,
+                        explanation: "Pandai! Bunyi siren kecemasan dan loceng memberi amaran atau tanda masa supaya kita bersedia."
+                    },
+                    {
+                        type: "tf",
+                        prompt: "Mendengar bunyi yang terlalu bising dan memudaratkan dalam tempoh lama boleh merosakkan pendengaran kita.",
+                        imagePrompt: "Cute 3D cartoon illustration of a young child gently covering ears near a loud construction sound icon on a pastel city street",
+                        fallbackEmoji: "🔇",
+                        options: ["Benar", "Salah"],
+                        correct: 0,
+                        explanation: "Benar! Bunyi bising yang melampau memudaratkan telinga dan perlu dielakkan."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apabila kamu mendapat hadiah atau pujian daripada guru, apakah emosi yang kamu rasa?",
+                        imagePrompt: "Cute 3D cartoon illustration of an overjoyed smiling Malaysian school child holding a shiny golden star sticker with sparkling confetti around, pastel yellow background",
+                        fallbackEmoji: "😄",
+                        options: ["Gembira", "Marah", "Takut", "Cemas"],
+                        correct: 0,
+                        explanation: "Ya! Apabila perkara baik berlaku, kita akan berasa gembira dan bersemangat."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah emosi yang dirasai jika kucing kesayangan kita hilang atau tidak pulang ke rumah?",
+                        imagePrompt: "Cute 3D cartoon illustration of a soft gentle cartoon child looking wistfully at an empty pastel cat basket with a small tear, comforting storybook style",
+                        fallbackEmoji: "😢",
+                        options: ["Sedih", "Gembira", "Bangga", "Teruja"],
+                        correct: 0,
+                        explanation: "Betul! Berasa sedih adalah normal apabila kehilangan sesuatu yang kita sayang."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah cara yang baik apabila kita berasa marah, cemas atau takut?",
+                        imagePrompt: "Cute 3D cartoon illustration of a calm young child closing eyes gently and taking a deep slow breath surrounded by soft floating pastel clouds and hearts",
+                        fallbackEmoji: "🌬️",
+                        options: ["Membaling barang", "Menarik nafas dalam-dalam dan bertenang", "Memukul kawan", "Menangis sepanjang hari"],
+                        correct: 1,
+                        explanation: "Bagus sekali! Menarik nafas dalam-dalam membantu hati kita kembali tenang dan ceria."
+                    }
+                ]
+            },
+            // Tema 5: Jendela Dunia (15 Soalan)
+            {
+                id: 5,
+                title: "Tema 5: Jendela Dunia",
+                subtitle: "Kraf Cahaya & Mercu Tanda",
+                badgeName: "Penjelajah Dunia",
+                icon: "fa-globe-asia",
+                cardBg: "bg-pastel-lavender",
+                borderColor: "border-purple-300",
+                accentColor: "bg-purple-500",
+                textColor: "text-purple-800",
+                questions: [
+                    {
+                        type: "mcq",
+                        prompt: "Apakah sumber cahaya utama yang menerangi bumi pada waktu siang?",
+                        imagePrompt: "Cute 3D cartoon illustration of a cheerful smiling golden sun shining warm bright rays over fluffy pastel clouds and green rolling hills",
+                        fallbackEmoji: "☀️",
+                        options: ["Lilin", "Matahari", "Lampu suluh", "Pelita"],
+                        correct: 1,
+                        explanation: "Betul! Matahari ialah sumber cahaya semula jadi utama yang menerangi bumi pada waktu siang."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Manakah antara berikut merupakan contoh sumber cahaya buatan manusia ketika waktu malam atau gelap?",
+                        imagePrompt: "Cute 3D cartoon illustration of a cute glowing pastel yellow flashlight, a cozy table lamp and a small festive candle on a tidy table",
+                        fallbackEmoji: "🔦",
+                        options: ["Batu dan pasir", "Lampu suluh, lilin dan pelita", "Buku teks", "Kerusi kayu"],
+                        correct: 1,
+                        explanation: "Pandai! Lampu suluh, lilin, api dan pelita membantu kita melihat di dalam gelap."
+                    },
+                    {
+                        type: "tf",
+                        prompt: "Kita lebih mudah membaca buku, melukis dan bermain di dalam bilik yang terang berbanding bilik yang gelap.",
+                        imagePrompt: "Cute 3D cartoon illustration of a smiling young child reading a colorful storybook happily under a bright warm sunlit window",
+                        fallbackEmoji: "📖",
+                        options: ["Benar", "Salah"],
+                        correct: 0,
+                        explanation: "Benar! Cahaya yang cukup sangat penting supaya mata kita dapat melihat dengan jelas."
+                    },
+                    {
+                        type: "tf",
+                        prompt: "Melihat skrin peranti digital terlalu lama di dalam bilik gelap boleh menyebabkan keletihan mata, sakit kepala dan gangguan tidur.",
+                        imagePrompt: "Cute 3D cartoon illustration of a friendly kid turning off a glowing tablet and putting on a happy smile under a warm room lamp, pastel bedroom safety theme",
+                        fallbackEmoji: "📱",
+                        options: ["Benar", "Salah"],
+                        correct: 0,
+                        explanation: "Benar! Kita perlu berehat daripada skrin dan sentiasa menggunakan peranti di tempat yang terang."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Kraf tradisional yang manakah menggunakan cahaya dan bayang-bayang di atas layar untuk bercerita?",
+                        imagePrompt: "Cute 3D cartoon illustration of traditional colorful Malaysian wayang kulit shadow puppets glowing softly behind a bright warm screen",
+                        fallbackEmoji: "🎭",
+                        options: ["Wayang kulit", "Layang-layang", "Batu seremban", "Congkak"],
+                        correct: 0,
+                        explanation: "Hebat! Wayang kulit menggunakan cahaya untuk menghasilkan bayang-bayang yang menarik di atas layar."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah kraf cahaya berwarna-warni yang sering digantung semasa sambutan perayaan di Malaysia dan dunia?",
+                        imagePrompt: "Cute 3D cartoon illustration of glowing red and golden festive paper lanterns hanging gently under a twilight pastel sky with stars",
+                        fallbackEmoji: "🏮",
+                        options: ["Tanglung dan pelita", "Bantal tidur", "Kasut sekolah", "Pensel warna"],
+                        correct: 0,
+                        explanation: "Betul! Tanglung dan pelita ialah contoh kraf cahaya yang menceriakan sambutan perayaan."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Manakah antara berikut merupakan contoh kraf tempatan berhias lampu berwarna-warni yang terkenal di negeri Melaka?",
+                        imagePrompt: "Cute 3D cartoon illustration of a cheerful colorful Malaysian decorated trishaw glowing softly with fairy lights and pastel flowers",
+                        fallbackEmoji: "🚲",
+                        options: ["Beca berhias", "Sampan kayu", "Kapal selam", "Kereta kebal"],
+                        correct: 0,
+                        explanation: "Syabas! Beca berhias yang dihiasi bunga dan lampu cantik menjadi tarikan pelancong di Melaka."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah maksud 'mercu tanda' bagi sesuatu kawasan atau negara?",
+                        imagePrompt: "Cute 3D cartoon illustration of a miniature pastel globe map surrounded by cute small icons of a clock tower, bridge, lake and mountain",
+                        fallbackEmoji: "🗺️",
+                        options: ["Tempat atau binaan terkenal yang mudah dikenali", "Tong sampah di tepi jalan", "Awan di langit", "Baju seragam sekolah"],
+                        correct: 0,
+                        explanation: "Pandai! Menara, jambatan, tugu dan gunung boleh menjadi mercu tanda yang terkenal."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Mercu tanda terkenal di Malaysia ini mempunyai dua buah menara tinggi yang dihubungkan oleh jejantas. Apakah namanya?",
+                        imagePrompt: "Cute 3D cartoon illustration of the iconic Petronas Twin Towers in Kuala Lumpur Malaysia under a bright pastel sky blue daylight with fluffy clouds and green park trees",
+                        fallbackEmoji: "🏙️",
+                        options: ["Menara Eiffel", "Menara Berkembar Petronas", "Piramid Giza", "Gunung Fuji"],
+                        correct: 1,
+                        explanation: "Syabas! Menara Berkembar Petronas ialah mercu tanda kebanggaan negara Malaysia yang terletak di Kuala Lumpur."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Mercu tanda manakah yang menghubungkan pulau dan tanah besar di negeri Pulau Pinang?",
+                        imagePrompt: "Cute 3D cartoon illustration of the iconic Penang Bridge stretching gracefully across sparkling pastel blue ocean waves under a sunny sky",
+                        fallbackEmoji: "🌉",
+                        options: ["Jambatan Pulau Pinang", "Piramid Giza", "Tembok Besar Cina", "Menara Eiffel"],
+                        correct: 0,
+                        explanation: "Betul! Jambatan Pulau Pinang ialah salah satu mercu tanda penting dan kebanggaan Malaysia."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Gunung manakah yang merupakan puncak tertinggi di Malaysia dan terletak di negeri Sabah?",
+                        imagePrompt: "Cute 3D cartoon illustration of majestic Mount Kinabalu peak rising above soft pastel white clouds with cute tiny trees below, cheerful sunny travel postcard style",
+                        fallbackEmoji: "⛰️",
+                        options: ["Gunung Kinabalu", "Gunung Fuji", "Tembok Besar Cina", "Jambatan Pulau Pinang"],
+                        correct: 0,
+                        explanation: "Betul! Gunung Kinabalu ialah mercu tanda semula jadi yang terkenal di Sabah, Malaysia."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Manakah antara berikut ialah mercu tanda terkenal di negara Mesir yang berbentuk tiga segi?",
+                        imagePrompt: "Cute 3D cartoon illustration of the famous Great Pyramids of Giza in Egypt with a cute smiling camel on warm pastel golden sand dunes under a clear blue sky",
+                        fallbackEmoji: "🔺",
+                        options: ["Menara Eiffel", "Piramid Giza", "Tembok Besar Cina", "Gunung Fuji"],
+                        correct: 1,
+                        explanation: "Pandai! Piramid Giza di Mesir ialah salah satu mercu tanda purba yang paling terkenal di dunia."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Di negara manakah terletaknya Menara Eiffel yang tinggi dan terkenal di seluruh dunia?",
+                        imagePrompt: "Cute 3D cartoon illustration of the iconic Eiffel Tower in Paris standing gracefully in a bright pastel pink and blue spring park with cherry blossoms",
+                        fallbackEmoji: "🗼",
+                        options: ["Perancis", "Malaysia", "Mesir", "Jepun"],
+                        correct: 0,
+                        explanation: "Hebat! Menara Eiffel ialah mercu tanda terkenal yang terletak di Paris, Perancis."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Mercu tanda dinding panjang bersejarah di negara China yang dibina merentasi bukit bukau dipanggil apa?",
+                        imagePrompt: "Cute 3D cartoon illustration of the Great Wall of China winding gracefully across lush green pastel hills under a smiling sunny sky",
+                        fallbackEmoji: "🧱",
+                        options: ["Tembok Besar Cina", "Piramid Giza", "Gunung Kinabalu", "Jambatan Pulau Pinang"],
+                        correct: 0,
+                        explanation: "Tepat sekali! Tembok Besar Cina di negara China ialah binaan bersejarah yang sangat panjang."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah nama gunung berapi yang cantik dengan salji di puncaknya dan terletak di negara Jepun?",
+                        imagePrompt: "Cute 3D cartoon illustration of majestic snow-capped Mount Fuji in Japan with soft pink sakura petals floating in a cheerful pastel sky",
+                        fallbackEmoji: "🗻",
+                        options: ["Gunung Fuji", "Gunung Kinabalu", "Menara Eiffel", "Tembok Besar Cina"],
+                        correct: 0,
+                        explanation: "Syabas! Gunung Fuji ialah mercu tanda semula jadi yang sangat terkenal di negara Jepun."
+                    }
+                ]
+            },
+            // Tema 6: Adiwira Cilik (15 Soalan)
+            {
+                id: 6,
+                title: "Tema 6: Adiwira Cilik",
+                subtitle: "Pemikir & Pentas Adiwira",
+                badgeName: "Adiwira Cilik",
+                icon: "fa-rocket",
+                cardBg: "bg-pastel-peach",
+                borderColor: "border-orange-300",
+                accentColor: "bg-orange-500",
+                textColor: "text-orange-800",
+                questions: [
+                    {
+                        type: "mcq",
+                        prompt: "Situasi Pemikir Adiwira: Pensel kawan kamu jatuh dan patah sebelum kelas melukis bermula. Apakah tindakan terbaik?",
+                        imagePrompt: "Cute 3D cartoon illustration of a kind young school child smiling and happily sharing a colorful pencil with a grateful friend at a pastel wooden desk",
+                        fallbackEmoji: "✏️",
+                        options: ["Mengetawakan kawan", "Meminjamkan pensel tambahan kepada kawan", "Menyembunyikan pensel sendiri", "Menangis"],
+                        correct: 1,
+                        explanation: "Tahniah Adiwira! Berkongsi dan membantu kawan yang dalam kesusahan ialah sifat terpuji."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Situasi Pemikir Adiwira: Kamu ternampak sampah plastik bersepah di tepi taman permainan sekolah. Apakah penyelesaian yang baik?",
+                        imagePrompt: "Cute 3D cartoon illustration of two cheerful young kids wearing tiny superhero capes happily throwing plastic bottles into a smiling pastel green recycling bin",
+                        fallbackEmoji: "♻️",
+                        options: ["Membuang lebih banyak sampah", "Mengutip sampah tersebut dan buang ke dalam tong sampah", "Biarkan sahaja", "Menendang sampah ke dalam longkang"],
+                        correct: 1,
+                        explanation: "Hebat! Menjaga kebersihan taman menjadikan sekolah kita cantik dan selesa."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Kamu mendapati kipas dan lampu kelas masih terpasang semasa semua murid keluar rehat. Apakah tindakan bertanggungjawab?",
+                        imagePrompt: "Cute 3D cartoon illustration of a smart responsible Malaysian child gently turning off a classroom light switch with a cheerful smile before going to recess",
+                        fallbackEmoji: "💡",
+                        options: ["Biarkan sahaja", "Matikan suis lampu dan kipas untuk jimat elektrik", "Tutup pintu kuat-kuat", "Tambah satu lagi kipas"],
+                        correct: 1,
+                        explanation: "Syabas! Menutup suis elektrik apabila tidak digunakan dapat mengelakkan pembaziran tenaga."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Jika rakan sekelas lupa membasuh tangan sebelum makan di kantin, apakah cadangan penyelesaian yang sopan?",
+                        imagePrompt: "Cute 3D cartoon illustration of a friendly school child kindly pointing toward a clean pastel sink area to remind a smiling friend to wash hands",
+                        fallbackEmoji: "🚰",
+                        options: ["Menegur dengan lembut dan mengajaknya basuh tangan bersama", "Memarahinya di depan semua orang", "Tidak mahu berkawan dengannya lagi", "Ketawa sahaja"],
+                        correct: 0,
+                        explanation: "Bagus sekali! Mengingatkan rakan dengan sopan membantu menjaga kesihatan bersama."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Kelas menjadi terlalu bising sehingga kawan tidak dapat menumpukan perhatian membaca. Apakah idea penyelesaian yang baik?",
+                        imagePrompt: "Cute 3D cartoon illustration of a cheerful young class monitor holding up a colorful handmade quiet reminder pastel poster smiling softly",
+                        fallbackEmoji: "🤫",
+                        options: ["Turut menjerit lebih kuat", "Membuat poster peringatan 'Sila Senyap' dan membaca perlahan", "Berlari keluar kelas", "Menutup telinga sahaja"],
+                        correct: 1,
+                        explanation: "Kreatif! Poster peringatan membantu rakan ingat untuk menjaga ketenangan kelas."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Dalam langkah Pemikir Adiwira, mengapakah kita perlu merancang langkah penyelesaian secara teratur?",
+                        imagePrompt: "Cute 3D cartoon illustration of a bright imaginative young child sketching numbered step-by-step ideas with crayons on a neat pastel planning board",
+                        fallbackEmoji: "📋",
+                        options: ["Supaya masalah dapat diselesaikan dengan mudah, kemas dan teratur", "Supaya kerja menjadi lambat", "Supaya rakan keliru", "Supaya kita cepat penat"],
+                        correct: 0,
+                        explanation: "Tepat sekali! Merancang langkah satu demi satu menjadikan penyelesaian masalah lebih berkesan."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Manakah antara berikut ialah contoh hasil produk atau karya yang boleh dihasilkan untuk kempen kitar semula?",
+                        imagePrompt: "Cute 3D cartoon illustration of a cute handmade robot craft and colorful flowerpot made from recycled plastic bottles and paper on a sunny craft table",
+                        fallbackEmoji: "🤖",
+                        options: ["Model kitar semula, poster atau buku skrap", "Sampah bertimbun di lantai", "Kertas yang dikoyakkan", "Mainan yang rosak"],
+                        correct: 0,
+                        explanation: "Pandai! Poster, buku skrap dan model kitar semula ialah hasil karya kreatif yang memberi manfaat."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah cara yang menyeronokkan untuk berkongsi hasil projek kita di Pentas Adiwira?",
+                        imagePrompt: "Cute 3D cartoon illustration of happy diverse Year 1 children showcasing their colorful art posters at a mini bright school exhibition booth",
+                        fallbackEmoji: "🎪",
+                        options: ["Pameran, demonstrasi atau persembahan", "Menyorokkan projek di dalam beg", "Membiarkan projek di rumah", "Membuang projek selepas siap"],
+                        correct: 0,
+                        explanation: "Hebat! Pameran, demonstrasi dan persembahan membolehkan rakan-rakan melihat hasil kerja kita."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah persiapan penting bersama ahli kumpulan sebelum hari pembentangan?",
+                        imagePrompt: "Cute 3D cartoon illustration of three joyful kids collaborating happily around a table dividing tasks and practicing with smiles in a pastel classroom",
+                        fallbackEmoji: "🤝",
+                        options: ["Agihan tugas, penyediaan bahan dan latihan bersama", "Bergaduh berebut bahan", "Tidak mahu berlatih langsung", "Menyuruh seorang kawan buat semua kerja"],
+                        correct: 0,
+                        explanation: "Betul! Agihan tugas yang adil dan latihan menjadikan pembentangan kumpulan sangat lancar."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Bagaimanakah suara dan gaya kita semasa membuat pembentangan di Pentas Adiwira?",
+                        imagePrompt: "Cute 3D cartoon illustration of a confident happy young child holding a colorful craft model standing on a mini pastel school stage smiling to cheering classmates",
+                        fallbackEmoji: "🎤",
+                        options: ["Berbisik hingga tiada siapa dengar", "Bercakap dengan jelas, yakin dan senyum", "Membelakangi rakan-rakan", "Menutup muka dengan buku"],
+                        correct: 1,
+                        explanation: "Sangat hebat! Bercakap dengan jelas dan penuh yakin membuatkan rakan-rakan seronok mendengar."
+                    },
+                    {
+                        type: "tf",
+                        prompt: "Selepas selesai membentangkan produk, kita boleh bertanya kepada rakan sama ada mereka suka atau ada soalan.",
+                        imagePrompt: "Cute 3D cartoon illustration of smiling diverse Year 1 classmates raising hands politely and clapping cheerfully after a fun show and tell presentation",
+                        fallbackEmoji: "👏",
+                        options: ["Benar", "Salah"],
+                        correct: 0,
+                        explanation: "Benar! Berinteraksi dengan rakan menjadikan pembentangan lebih ceria dan kita boleh belajar idea baharu."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah sikap Adiwira Cilik yang ditunjukkan apabila kita berani berdiri dan bercerita di hadapan kelas?",
+                        imagePrompt: "Cute 3D cartoon illustration of a proud cheerful young child wearing a cute star badge standing bravely on stage under soft warm sparkles",
+                        fallbackEmoji: "🌟",
+                        options: ["Berani dan yakin diri", "Penakut", "Pemalu", "Pemarah"],
+                        correct: 0,
+                        explanation: "Syabas! Keberanian adalah kunci untuk menjadi seorang Adiwira Cilik yang hebat."
+                    },
+                    {
+                        type: "tf",
+                        prompt: "Apabila mendengar pembentangan kawan di hadapan kelas, kita perlu memberi perhatian, senyap dan memberikan tepukan.",
+                        imagePrompt: "Cute 3D cartoon illustration of polite attentive young Malaysian pupils sitting neatly clapping happily for their classmate presenting on stage",
+                        fallbackEmoji: "🙌",
+                        options: ["Benar", "Salah"],
+                        correct: 0,
+                        explanation: "Benar! Memberi sokongan dan tepukan membuatkan kawan berasa dihargai dan lebih yakin."
+                    },
+                    {
+                        type: "classify",
+                        prompt: "Klasifikasikan sikap berikut: Adakah 'Kreatif, Bertanggungjawab dan Penyayang' ialah NILAI ADIWIRA CILIK atau SIKAP NEGATIF?",
+                        imagePrompt: "Cute 3D cartoon illustration of a glowing golden superhero star medal surrounded by pastel hearts, lightbulb and leaf icons on a cream background",
+                        fallbackEmoji: "🏅",
+                        options: ["Nilai Adiwira Cilik", "Sikap Negatif"],
+                        correct: 0,
+                        explanation: "Betul! Sikap kreatif, bertanggungjawab dan penyayang adalah nilai teras seorang Adiwira Cilik."
+                    },
+                    {
+                        type: "mcq",
+                        prompt: "Apakah nilai murni paling penting semasa bekerja dalam kumpulan Adiwira Cilik?",
+                        imagePrompt: "Cute 3D cartoon illustration of three joyful young kids putting their hands together in teamwork around a colorful cardboard robot craft in a bright pastel classroom",
+                        fallbackEmoji: "🏆",
+                        options: ["Bekerjasama dan mendengar pendapat kawan", "Bergaduh sesama sendiri", "Membuat semua kerja seorang diri sambil marah", "Tidur semasa kawan bekerja"],
+                        correct: 0,
+                        explanation: "Syabas! Semangat kerjasama menjadikan tugasan berat terasa ringan dan menyeronokkan."
+                    }
+                ]
+            }
+        ];
+
+        // ============================================================
+        // 2. PEMBOLEH UBAH STATE & CACHE GAMBAR AI
+        // ============================================================
+        let state = {
+            playerName: localStorage.getItem('nadi_player_name') || 'Rakan Cilik',
+            autoRead: true,
+            themeScores: JSON.parse(localStorage.getItem('nadi_theme_scores') || '{}'),
+            currentThemeId: null,
+            currentQuestionIndex: 0,
+            currentQuizScore: 0,
+            answered: false
+        };
+
+        const imageCache = {};
+
+        // ============================================================
+        // 3. PERMULAAN APLIKASI
+        // ============================================================
+        window.onload = function() {
+            updatePlayerNameUI();
+            renderDashboard();
+        };
+
+        function savePlayerName() {
+            const input = document.getElementById('playerNameInput');
+            const val = input.value.trim();
+            if (val.length > 0) {
+                state.playerName = val;
+                localStorage.setItem('nadi_player_name', val);
+                updatePlayerNameUI();
+                input.value = '';
+                triggerMiniConfetti();
+            }
+        }
+
+        function updatePlayerNameUI() {
+            document.getElementById('headerPlayerName').textContent = state.playerName;
+            document.getElementById('greetingName').textContent = state.playerName;
+        }
+
+        function toggleAutoRead() {
+            state.autoRead = !state.autoRead;
+            const icon = document.getElementById('soundIcon');
+            if (state.autoRead) {
+                icon.className = 'fa-solid fa-volume-high';
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark';
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            }
+        }
+
+        // ============================================================
+        // 4. PAPARAN DASHBOARD TEMA & LENCANA
+        // ============================================================
+        function showDashboard() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('dashboardView').classList.remove('hidden');
+            document.getElementById('quizView').classList.add('hidden');
+            document.getElementById('resultView').classList.add('hidden');
+            renderDashboard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderDashboard() {
+            let totalStars = 0;
+            let earnedBadges = 0;
+
+            const grid = document.getElementById('themesGrid');
+            grid.innerHTML = '';
+
+            const badgesContainer = document.getElementById('badgesContainer');
+            badgesContainer.innerHTML = '';
+
+            THEMES.forEach(theme => {
+                const score = state.themeScores[theme.id] || 0;
+                const totalQ = theme.questions.length;
+                totalStars += score;
+                const isCompleted = score >= 10;
+                if (isCompleted) earnedBadges++;
+
+                const badgeHTML = `
+                    <div class="flex flex-col items-center p-2.5 rounded-2xl border-2 transition-all ${isCompleted ? 'bg-white border-amber-300 shadow-sm' : 'bg-slate-100/70 border-slate-200 opacity-60 grayscale'}">
+                        <div class="w-11 h-11 rounded-full ${isCompleted ? theme.accentColor + ' text-white shadow' : 'bg-slate-300 text-slate-500'} flex items-center justify-center text-xl mb-1.5">
+                            <i class="fa-solid ${theme.icon}"></i>
+                        </div>
+                        <span class="font-display font-bold text-[11px] sm:text-xs text-center text-slate-700 leading-tight">${theme.badgeName}</span>
+                        ${isCompleted ? '<i class="fa-solid fa-circle-check text-emerald-500 text-xs mt-1"></i>' : '<i class="fa-solid fa-lock text-slate-400 text-[10px] mt-1"></i>'}
+                    </div>
+                `;
+                badgesContainer.innerHTML += badgeHTML;
+
+                const pct = Math.round((score / totalQ) * 100);
+
+                const cardHTML = `
+                    <button onclick="startTheme(${theme.id})" class="card-bounce text-left w-full ${theme.cardBg} rounded-3xl p-5 border-4 ${theme.borderColor} shadow-md flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <div class="w-14 h-14 rounded-2xl ${theme.accentColor} text-white flex items-center justify-center text-2xl shadow-md">
+                                    <i class="fa-solid ${theme.icon}"></i>
+                                </div>
+                                <div class="flex flex-col items-end gap-1">
+                                    <span class="bg-white/95 px-3 py-1 rounded-full font-display font-bold text-xs ${theme.textColor} shadow-sm">
+                                        ${totalQ} Soalan
+                                    </span>
+                                    <span class="text-[11px] font-extrabold text-amber-700 bg-amber-100/90 px-2.5 py-0.5 rounded-full">
+                                        <i class="fa-solid fa-star text-amber-500 mr-0.5"></i> ${score} / ${totalQ}
+                                    </span>
+                                </div>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-800 leading-snug">${theme.title}</h3>
+                            <p class="text-sm font-bold ${theme.textColor} mt-1">${theme.subtitle}</p>
+                        </div>
+                        
+                        <div class="mt-4 pt-3 border-t-2 border-white/60 space-y-2.5">
+                            <div class="w-full h-2.5 bg-white/80 rounded-full overflow-hidden shadow-inner">
+                                <div class="h-full ${theme.accentColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-slate-600">${score} / ${totalQ} Bintang</span>
+                                <span class="font-display font-bold text-sm text-slate-700 bg-white px-3.5 py-1.5 rounded-full shadow-sm">
+                                    ${score > 0 ? 'Main Lagi' : 'Mula'} <i class="fa-solid fa-play text-xs ml-1"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </button>
+                `;
+                grid.innerHTML += cardHTML;
+            });
+
+            document.getElementById('totalStarsDisplay').textContent = totalStars;
+            document.getElementById('badgeCountText').textContent = `${earnedBadges} / 6 Lencana`;
+        }
+
+        // ============================================================
+        // 5. PENGENDALIAN KUIZ INTERAKTIF
+        // ============================================================
+        function startTheme(themeId) {
+            state.currentThemeId = themeId;
+            state.currentQuestionIndex = 0;
+            state.currentQuizScore = 0;
+            state.answered = false;
+
+            const theme = THEMES.find(t => t.id === themeId);
+            const badge = document.getElementById('quizThemeBadge');
+            badge.textContent = theme.title;
+            badge.className = `font-display font-bold px-4 py-2 rounded-2xl text-xs sm:text-sm border-2 ${theme.cardBg} ${theme.borderColor} ${theme.textColor}`;
+
+            document.getElementById('dashboardView').classList.add('hidden');
+            document.getElementById('resultView').classList.add('hidden');
+            document.getElementById('quizView').classList.remove('hidden');
+
+            loadQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function loadQuestion() {
+            state.answered = false;
+            const theme = THEMES.find(t => t.id === state.currentThemeId);
+            const q = theme.questions[state.currentQuestionIndex];
+            const totalQ = theme.questions.length;
+
+            document.getElementById('quizScoreLive').textContent = state.currentQuizScore;
+            document.getElementById('questionCounter').textContent = `Soalan ${state.currentQuestionIndex + 1} / ${totalQ}`;
+            document.getElementById('progressBar').style.width = `${((state.currentQuestionIndex + 1) / totalQ) * 100}%`;
+
+            const typeLabel = document.getElementById('questionTypeLabel');
+            if (q.type === 'mcq') typeLabel.textContent = 'Aneka Pilihan';
+            else if (q.type === 'tf') typeLabel.textContent = 'Benar / Salah';
+            else typeLabel.textContent = 'Klasifikasi';
+
+            document.getElementById('questionText').textContent = q.prompt;
+            document.getElementById('feedbackBox').classList.add('hidden');
+
+            const answerArea = document.getElementById('answerArea');
+            answerArea.innerHTML = '';
+            const wrapper = document.createElement('div');
+            wrapper.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `optBtn_${idx}`;
+                btn.onclick = () => checkAnswer(idx);
+                btn.className = 'btn-3d text-left p-4 sm:p-5 rounded-2xl bg-white border-4 border-sky-100 hover:border-sky-300 hover:bg-sky-50/40 flex items-center gap-3.5 transition-all';
+                
+                const badgeContent = q.type === 'mcq' ? letters[idx] : (idx === 0 ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-xmark"></i>');
+                btn.innerHTML = `
+                    <span class="w-10 h-10 rounded-xl bg-pastel-sky text-sky-700 font-display font-bold text-lg flex items-center justify-center shrink-0">
+                        ${badgeContent}
+                    </span>
+                    <span class="font-bold text-slate-700 text-base sm:text-lg leading-snug">${opt}</span>
+                `;
+                wrapper.appendChild(btn);
+            });
+            answerArea.appendChild(wrapper);
+
+            loadQuestionImage(theme.id, state.currentQuestionIndex, q);
+
+            if (state.autoRead) {
+                setTimeout(() => speakCurrentQuestion(), 350);
+            }
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (state.answered) return;
+            state.answered = true;
+
+            const theme = THEMES.find(t => t.id === state.currentThemeId);
+            const q = theme.questions[state.currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correct;
+
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`optBtn_${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-sky-300', 'hover:bg-sky-50/40', 'btn-3d');
+                if (idx === q.correct) {
+                    btn.classList.add('!bg-emerald-50', '!border-emerald-400');
+                    btn.querySelector('span:first-child').className = 'w-10 h-10 rounded-xl bg-emerald-500 text-white font-display font-bold text-lg flex items-center justify-center shrink-0';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('!bg-rose-50', '!border-rose-400');
+                    btn.querySelector('span:first-child').className = 'w-10 h-10 rounded-xl bg-rose-500 text-white font-display font-bold text-lg flex items-center justify-center shrink-0';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            const fbBox = document.getElementById('feedbackBox');
+            const fbIcon = document.getElementById('feedbackIcon');
+            const fbTitle = document.getElementById('feedbackTitle');
+            const fbExp = document.getElementById('feedbackExplanation');
+
+            fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+            
+            if (isCorrect) {
+                state.currentQuizScore++;
+                document.getElementById('quizScoreLive').textContent = state.currentQuizScore;
+                fbBox.classList.add('bg-emerald-50', 'border-emerald-300');
+                fbIcon.className = 'w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl shrink-0';
+                fbIcon.innerHTML = '<i class="fa-solid fa-star"></i>';
+                fbTitle.textContent = 'Tahniah! Jawapan Betul! 🎉';
+                fbTitle.className = 'font-display font-bold text-xl text-emerald-800';
+                fbExp.textContent = q.explanation;
+                fbExp.className = 'font-bold text-base sm:text-lg mt-1 leading-relaxed text-emerald-700';
+                triggerMiniConfetti();
+                if (state.autoRead) speakText("Betul! " + q.explanation);
+            } else {
+                fbBox.classList.add('bg-rose-50', 'border-rose-300');
+                fbIcon.className = 'w-12 h-12 rounded-2xl bg-rose-400 text-white flex items-center justify-center text-2xl shrink-0';
+                fbIcon.innerHTML = '<i class="fa-solid fa-lightbulb"></i>';
+                fbTitle.textContent = 'Hampir tepat! Cuba ingat semula ya 😊';
+                fbTitle.className = 'font-display font-bold text-xl text-rose-800';
+                fbExp.textContent = q.explanation;
+                fbExp.className = 'font-bold text-base sm:text-lg mt-1 leading-relaxed text-rose-700';
+                if (state.autoRead) speakText("Tidak mengapa. " + q.explanation);
+            }
+
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            if (state.currentQuestionIndex === theme.questions.length - 1) {
+                nextBtn.innerHTML = 'Lihat Keputusan <i class="fa-solid fa-trophy ml-1"></i>';
+            } else {
+                nextBtn.innerHTML = 'Soalan Seterusnya <i class="fa-solid fa-arrow-right ml-1"></i>';
+            }
+
+            setTimeout(() => fbBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 120);
+        }
+
+        function nextQuestion() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            const theme = THEMES.find(t => t.id === state.currentThemeId);
+            if (state.currentQuestionIndex < theme.questions.length - 1) {
+                state.currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            const theme = THEMES.find(t => t.id === state.currentThemeId);
+            const totalQ = theme.questions.length;
+            const prevBest = state.themeScores[theme.id] || 0;
+            if (state.currentQuizScore > prevBest) {
+                state.themeScores[theme.id] = state.currentQuizScore;
+                localStorage.setItem('nadi_theme_scores', JSON.stringify(state.themeScores));
+            }
+
+            document.getElementById('quizView').classList.add('hidden');
+            document.getElementById('resultView').classList.remove('hidden');
+
+            document.getElementById('resultScoreText').textContent = `${state.currentQuizScore} / ${totalQ}`;
+            document.getElementById('resultSubtext').textContent = `Kamu telah menamatkan ${theme.title}!`;
+
+            // Lencana Emas / Perak / Gangsa
+            const medalContainer = document.getElementById('resultMedalContainer');
+            const medalIcon = document.getElementById('resultMedalIcon');
+            const medalLabel = document.getElementById('resultMedalLabel');
+            if (state.currentQuizScore >= 13) {
+                medalContainer.className = 'w-28 h-28 mx-auto rounded-full bg-amber-100 border-4 border-amber-400 flex flex-col items-center justify-center shadow-lg';
+                medalIcon.className = 'fa-solid fa-trophy text-5xl text-amber-500';
+                medalLabel.textContent = '🥇 Lencana Emas';
+                medalLabel.className = 'inline-block px-4 py-1 rounded-full font-display font-bold text-sm mb-2 bg-amber-100 text-amber-800';
+            } else if (state.currentQuizScore >= 9) {
+                medalContainer.className = 'w-28 h-28 mx-auto rounded-full bg-slate-100 border-4 border-slate-300 flex flex-col items-center justify-center shadow-lg';
+                medalIcon.className = 'fa-solid fa-medal text-5xl text-slate-500';
+                medalLabel.textContent = '🥈 Lencana Perak';
+                medalLabel.className = 'inline-block px-4 py-1 rounded-full font-display font-bold text-sm mb-2 bg-slate-100 text-slate-700';
+            } else {
+                medalContainer.className = 'w-28 h-28 mx-auto rounded-full bg-orange-100 border-4 border-orange-300 flex flex-col items-center justify-center shadow-lg';
+                medalIcon.className = 'fa-solid fa-award text-5xl text-orange-500';
+                medalLabel.textContent = '🥉 Lencana Gangsa';
+                medalLabel.className = 'inline-block px-4 py-1 rounded-full font-display font-bold text-sm mb-2 bg-orange-100 text-orange-800';
+            }
+
+            const starsRow = document.getElementById('resultStarsRow');
+            starsRow.innerHTML = '';
+            const visualStars = Math.round((state.currentQuizScore / totalQ) * 5);
+            for (let i = 0; i < 5; i++) {
+                starsRow.innerHTML += `<i class="fa-solid fa-star text-3xl sm:text-5xl ${i < visualStars ? 'text-amber-400 drop-shadow-sm' : 'text-slate-200'}"></i>`;
+            }
+
+            if (state.currentQuizScore >= 10) {
+                document.getElementById('resultHeadline').textContent = `Hebat Sekali, ${state.playerName}! 🏆`;
+                triggerBigConfetti();
+            } else {
+                document.getElementById('resultHeadline').textContent = `Usaha Yang Bagus, ${state.playerName}! 🌟`;
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restartCurrentTheme() {
+            startTheme(state.currentThemeId);
+        }
+
+        // ============================================================
+        // 6. PENJANAAN GAMBAR KARTUN 3D AI (GEMINI API + CACHE)
+        // ============================================================
+        async function loadQuestionImage(themeId, qIndex, questionObj) {
+            const cacheKey = `${themeId}_${qIndex}`;
+            const imgEl = document.getElementById('questionImage');
+            const loadingEl = document.getElementById('imgLoadingState');
+            const fallbackEl = document.getElementById('imgFallbackState');
+            const refreshBtn = document.getElementById('refreshImgBtn');
+
+            document.getElementById('fallbackEmoji').textContent = questionObj.fallbackEmoji || '🌟';
+
+            if (imageCache[cacheKey]) {
+                imgEl.src = imageCache[cacheKey];
+                imgEl.classList.remove('opacity-0');
+                loadingEl.classList.add('hidden');
+                fallbackEl.classList.add('hidden');
+                refreshBtn.classList.remove('hidden');
+                return;
+            }
+
+            imgEl.classList.add('opacity-0');
+            fallbackEl.classList.add('hidden');
+            refreshBtn.classList.add('hidden');
+            loadingEl.classList.remove('hidden');
+
+            await generateAIImage(cacheKey, questionObj.imagePrompt);
+        }
+
+        function retryGenerateImage() {
+            const theme = THEMES.find(t => t.id === state.currentThemeId);
+            const q = theme.questions[state.currentQuestionIndex];
+            const cacheKey = `${state.currentThemeId}_${state.currentQuestionIndex}`;
+            delete imageCache[cacheKey];
+            loadQuestionImage(state.currentThemeId, state.currentQuestionIndex, q);
+        }
+
+        async function generateAIImage(cacheKey, promptText) {
+            const imgEl = document.getElementById('questionImage');
+            const loadingEl = document.getElementById('imgLoadingState');
+            const fallbackEl = document.getElementById('imgFallbackState');
+            const refreshBtn = document.getElementById('refreshImgBtn');
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{
+                    role: 'user',
+                    parts: [{ text: promptText + ", no text, no words, no letters, clean children storybook illustration, cute rounded shapes, cheerful pastel lighting" }]
+                }],
+                generationConfig: {
+                    responseModalities: ['IMAGE'],
+                    imageConfig: { aspectRatio: "4:3" }
+                }
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error("Ralat rangkaian API");
+
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+
+                if (!part) throw new Error("Tiada data gambar diterima");
+
+                const imageUrl = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+                imageCache[cacheKey] = imageUrl;
+
+                const currentKey = `${state.currentThemeId}_${state.currentQuestionIndex}`;
+                if (currentKey === cacheKey) {
+                    imgEl.src = imageUrl;
+                    imgEl.onload = () => {
+                        loadingEl.classList.add('hidden');
+                        fallbackEl.classList.add('hidden');
+                        imgEl.classList.remove('opacity-0');
+                        refreshBtn.classList.remove('hidden');
+                    };
+                }
+            } catch (error) {
+                const currentKey = `${state.currentThemeId}_${state.currentQuestionIndex}`;
+                if (currentKey === cacheKey) {
+                    loadingEl.classList.add('hidden');
+                    fallbackEl.classList.remove('hidden');
+                }
+            }
+        }
+
+        // ============================================================
+        // 7. BACAAN AUDIO SOALAN & PILIHAN (WEB SPEECH API ms-MY)
+        // ============================================================
+        function speakCurrentQuestion() {
+            const theme = THEMES.find(t => t.id === state.currentThemeId);
+            const q = theme.questions[state.currentQuestionIndex];
+            const optionsText = q.options.map((opt, idx) => {
+                if (q.type === 'mcq') return `${['A', 'B', 'C', 'D'][idx]}: ${opt}`;
+                return opt;
+            }).join('. ');
+            speakText(`${q.prompt}. Pilihan jawapan: ${optionsText}`);
+        }
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ms-MY';
+            utterance.rate = 0.92;
+            utterance.pitch = 1.05;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // ============================================================
+        // 8. ANIMASI KONFETI
+        // ============================================================
+        function triggerMiniConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 45,
+                    spread: 60,
+                    origin: { y: 0.7 },
+                    colors: ['#34D399', '#38BDF8', '#FBBF24', '#F472B6']
+                });
+            }
+        }
+
+        function triggerBigConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 85,
+                    origin: { y: 0.6 },
+                    colors: ['#34D399', '#38BDF8', '#FBBF24', '#A78BFA', '#FB7185']
+                });
+            }
+        }
+    </script>
+</body>
+</html>
